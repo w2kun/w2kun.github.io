@@ -1,5 +1,26 @@
 [
   {
+    "id": "adept",
+    "title": "ADEPT: Robust Generative Depth Estimation from Any Depth Prompt",
+    "url": "https://arxiv.org/abs/2612.21774",
+    "authors": [
+      { "id": "kun-wang" },
+      { "id": "na-zhao", "corresponding": true }
+    ],
+    "venue": "arXiv",
+    "year": 2026,
+    "images": [
+      {
+        "src": "/images/adept/fig1.png",
+        "alt": "ADEPT depth maps from five types of depth prompts, with comparisons of accuracy, boundary quality and inference speed."
+      }
+    ],
+    "imageLayout": "stack",
+    "links": [],
+    "bibtex": "/bibtex/adept.bib",
+    "summary": "ADEPT is a depth foundation model that recovers sharp metric depth maps from an RGB image and arbitrary depth prompts. It checks measurements against independent visual cues and uses single-step diffusion for fast inference. Trained only on synthetic data, ADEPT achieves SOTA zero-shot performance on six real-world datasets under diverse conditions."
+  },
+  {
     "id": "adads",
     "title": "Metric Depth Estimation from Arbitrarily Degraded Low-Resolution Depth Prompts",
     "url": "https://arxiv.org/abs/2602.09510",
