@@ -42,3 +42,17 @@ layout: layout.njk
   <h2 id="activities">Academic Activities</h2>
   {% include "activities.njk" %}
 </section>
+
+<dialog class="lightbox" aria-labelledby="figure-title">
+  <button class="close" aria-label="Close preview" autofocus>×</button>
+  <button class="previous" aria-label="Previous image">‹</button>
+  <div class="figure-view">
+    <button class="zoom" aria-label="Original size" aria-pressed="false"></button>
+  </div>
+  <button class="next" aria-label="Next image">›</button>
+  <div class="figure-caption">
+    <span id="figure-title"></span>
+    <span class="figure-count" aria-live="polite"></span>
+  </div>
+</dialog>
+<script type="module" src="/lightbox.js"></script>

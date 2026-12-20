@@ -32,6 +32,10 @@ assert.equal((homepage.match(/<article\b/g) || []).length, publications.length, 
 for (const paper of publications) {
   assert(homepage.includes(`id="${paper.id}"`), `Missing publication: ${paper.id}`);
   assert(decode(homepage).includes(paper.title), `Missing title: ${paper.id}`);
+  const article = homepage.split(`id="${paper.id}"`)[1].split("</article>")[0];
+  for (const image of paper.images) {
+    assert(decode(article).includes(`href="${image.src}"`), `Missing full-size image link: ${image.src}`);
+  }
   const citation = readFileSync(`${root}/citations/${paper.id}/index.html`, "utf8");
   const code = citation.match(/<code>([\s\S]*?)<\/code>/);
   assert(code, `Missing citation text: ${paper.id}`);

@@ -5,7 +5,7 @@ import { validateContent } from "./scripts/validate-content.mjs";
 export default function (config) {
   config.setNunjucksEnvironmentOptions({ autoescape: true });
   config.addPlugin(EleventyRenderPlugin);
-  config.addPassthroughCopy({ images: "images", bibtex: "bibtex", "src/styles.css": "stylesheet.css" });
+  config.addPassthroughCopy({ images: "images", bibtex: "bibtex", "src/styles.css": "stylesheet.css", "src/lightbox.js": "lightbox.js" });
   config.addWatchTarget("bibtex/");
   config.on("eleventy.before", () => {
     const read = (name) => JSON.parse(readFileSync(`src/_data/${name}.json`, "utf8"));

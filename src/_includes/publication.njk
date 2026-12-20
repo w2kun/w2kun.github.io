@@ -1,8 +1,10 @@
 <article class="publication{% if not publication.images.length %} publication-text-only{% endif %}" id="{{ publication.id }}">
   {% if publication.images.length %}
-  <div class="publication-images{% if publication.imageLayout == 'swap' %} image-swap{% endif %}"{% if publication.imageLayout == 'swap' %} tabindex="0" role="group" aria-label="{{ publication.id }} figures; focus to show alternate figure"{% endif %}>
+  <div class="publication-images{% if publication.imageLayout == 'swap' %} image-swap{% endif %}">
     {% for image in publication.images %}
-    <img src="{{ image.src }}" alt="{{ image.alt }}" loading="lazy" decoding="async">
+    <a href="{{ image.src }}" aria-label="View full image: {{ image.alt }}">
+      <img src="{{ image.src }}" alt="{{ image.alt }}" loading="lazy" decoding="async">
+    </a>
     {% endfor %}
   </div>
   {% endif %}
